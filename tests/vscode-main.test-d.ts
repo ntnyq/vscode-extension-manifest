@@ -35,6 +35,7 @@ describe('manifest contracts on VS Code main', () => {
         },
       ],
     })
+
     expectTypeOf<
       Omit<ExtensionChatResource, 'resource'>
     >().not.toExtend<ExtensionChatResource>()
@@ -55,12 +56,14 @@ describe('manifest contracts on VS Code main', () => {
         'agents/titleBar': [{ command: 'sample.openAgents' }],
       },
     })
+
     expectTypeOf<'agents/titlebar'>().not.toExtend<ExtensionMenuKind>()
   })
 
   it('accepts the bare artifact integration and tunnel activation events', () => {
     assertType<ExtensionActivationEvent>('onChatArtifactIntegration')
     assertType<ExtensionActivationEvent>('onTunnel')
+
     expectTypeOf<'onChatArtifactIntegration:sample'>().not.toExtend<ExtensionActivationEvent>()
     expectTypeOf<'onTunnel:http'>().not.toExtend<ExtensionActivationEvent>()
   })
@@ -77,6 +80,7 @@ describe('manifest contracts on VS Code main', () => {
         },
       ],
     })
+
     expectTypeOf<{
       vendor: string
       displayName: string
@@ -101,6 +105,7 @@ describe('manifest contracts on VS Code main', () => {
     assertType<ExtensionContributes>({
       'markdown.codeBlockEditorProviders': [provider],
     })
+
     expectTypeOf<
       Omit<typeof provider, 'presentation'> & {
         presentation: { minHeight: string }
@@ -128,9 +133,11 @@ describe('manifest contracts on VS Code main', () => {
     assertType<ExtensionJsonSchema>({ deprecationMessageSeverity: 'warning' })
     // @ts-expect-error The Settings editor supports only warning and info.
     assertType<ExtensionJsonSchema>({ deprecationMessageSeverity: 'error' })
+
     expectTypeOf<{
       deprecationMessageShowInSettings: 'always'
     }>().not.toExtend<ExtensionJsonSchema>()
+
     // @ts-expect-error Keyed experiments still require a mode.
     assertType<ExtensionJsonSchema>({ experiment: { keyed: true } })
     // @ts-expect-error Keyed is a boolean flag.

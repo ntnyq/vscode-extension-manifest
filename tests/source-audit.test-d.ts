@@ -52,6 +52,7 @@ describe('vscode source contracts', () => {
         restrictedConfigurations: ['audit.command'],
       },
     })
+
     expectTypeOf<{ untrustedWorkspaces: { supported: false } }>().not.toExtend<
       NonNullable<ExtensionManifest['capabilities']>
     >()
@@ -83,6 +84,7 @@ describe('vscode source contracts', () => {
         ],
       },
     })
+
     expectTypeOf<{
       command: string
       submenu: string
@@ -91,10 +93,12 @@ describe('vscode source contracts', () => {
     expectTypeOf<{
       views: { audit: { id: string; name: string } }
     }>().not.toExtend<ExtensionContributes>()
+
     assertType<ExtensionMenuKind>('debug/toolBar')
     assertType<ExtensionMenuKind>('scm/repositories/title')
     assertType<ExtensionMenuKind>('chatSessions/newSession')
     assertType<ExtensionMenuKind>('agents/changes/actions')
+
     expectTypeOf<'debug/toolbar'>().not.toExtend<ExtensionMenuKind>()
   })
 
@@ -110,6 +114,7 @@ describe('vscode source contracts', () => {
         accessibilityInformation: { label: 'Audit is ready' },
       },
     })
+
     expectTypeOf<{
       id: string
       name: string
@@ -171,6 +176,7 @@ describe('vscode source contracts', () => {
       'search',
       { include: ['/src'], exclude: '/generated' },
     ])
+
     expectTypeOf<
       ['relative']
     >().not.toExtend<ExtensionProblemMatcherFileLocation>()
@@ -237,6 +243,7 @@ describe('vscode source contracts', () => {
         '[typescript][javascript]': { 'editor.tabSize': 2 },
       },
     })
+
     expectTypeOf<{
       editPresentation: boolean
     }>().not.toExtend<ExtensionJsonSchema>()
@@ -269,6 +276,7 @@ describe('vscode source contracts', () => {
         },
       ],
     })
+
     expectTypeOf<{
       languages: string[]
       actions: { kind: string; title: string }
@@ -318,6 +326,7 @@ describe('vscode source contracts', () => {
     assertType<ExtensionContributes>({
       notebooks: [{ type: 'audit', displayName: 'Audit' }],
     })
+
     expectTypeOf<{
       id: string
       displayName: string
@@ -356,6 +365,7 @@ describe('vscode source contracts', () => {
       selector: [{ filenamePattern: '*.audit' }],
       priority: 'builtin',
     })
+
     expectTypeOf<{ args: string[] }>().not.toExtend<ExtensionDebugger>()
     expectTypeOf<{
       type: string
@@ -451,6 +461,7 @@ describe('vscode source contracts', () => {
         },
       },
     })
+
     expectTypeOf<{ name: string }>().not.toExtend<ExtensionLanguageModelTool>()
     expectTypeOf<{
       name: string
@@ -505,6 +516,7 @@ describe('vscode source contracts', () => {
       ],
     })
     assertType<ExtensionContributes>({ css: [{ path: './theme.css' }] })
+
     expectTypeOf<{
       id: string
       selector: { language: string; languagePrefix: string }
@@ -577,6 +589,7 @@ describe('vscode source contracts', () => {
       'onDebugResolve',
       'onDebugResolve:audit',
     ])
+
     expectTypeOf<'onDebugDynamicConfiguration:audit'>().not.toExtend<ExtensionActivationEvent>()
     expectTypeOf<'onDebugInitialConfigurations:audit'>().not.toExtend<ExtensionActivationEvent>()
   })
@@ -605,6 +618,7 @@ describe('vscode source contracts', () => {
       'onTerminalQuickFixRequest:audit',
       'onTerminalShellIntegration:*',
     ])
+
     expectTypeOf<'onCommand'>().not.toExtend<ExtensionActivationEvent>()
     expectTypeOf<'onNotebookSerializer'>().not.toExtend<ExtensionActivationEvent>()
   })
