@@ -49,11 +49,13 @@ describe.each([
       await read(readOptions)
       writeFileSync(filename, JSON.stringify(createManifest('2.0.0')))
       const cachedManifest = await read({ cwd, cache: true })
+
       expect(cachedManifest.version).toBe('2.0.0')
 
       writeFileSync(filename, JSON.stringify(createManifest('3.0.0')))
       const freshManifest = await read(readOptions)
       const preservedCache = await read({ cwd, cache: true })
+
       expect(freshManifest.version).toBe('3.0.0')
       expect(preservedCache).toBe(cachedManifest)
     },
@@ -64,6 +66,7 @@ describe.each([
     const manifest = await read({ cwd, cache: true })
     unlinkSync(filename)
     const cachedManifest = await read({ cwd, cache: true })
+
     expect(cachedManifest).toBe(manifest)
   })
 
@@ -71,10 +74,12 @@ describe.each([
     const { cwd, filename } = createFixture()
     const cache = new Map<string, ExtensionManifest>()
     const manifest = await read({ cwd, cache })
+
     expect(cache.get(filename)).toBe(manifest)
 
     unlinkSync(filename)
     const cachedManifest = await read({ cwd, cache })
+
     expect(cachedManifest).toBe(manifest)
   })
 
@@ -88,6 +93,7 @@ describe.each([
       await read({ cwd, cache: true })
       await write(createManifest('2.0.0'), { cwd })
       const updatedManifest = await read({ cwd, cache: true })
+
       expect(updatedManifest.version).toBe('2.0.0')
 
       await write(createManifest(), {
@@ -95,6 +101,7 @@ describe.each([
         stringify: () => JSON.stringify(createManifest('3.0.0')),
       })
       const serializedManifest = await read({ cwd, cache: true })
+
       expect(serializedManifest.version).toBe('3.0.0')
     },
   )
@@ -102,6 +109,7 @@ describe.each([
   it('returns false when validating a file containing null', async () => {
     const { cwd, filename } = createFixture()
     writeFileSync(filename, 'null')
+
     expect(validateExtensionManifest(await read({ cwd }))).toBeFalsy()
   })
 })

@@ -46,6 +46,7 @@ describe('vscode extension', () => {
     const cwd = createTemporaryDirectory()
 
     writeExtensionManifestSync(devHelperManifest, { cwd })
+
     expect(readExtensionManifestSync({ cwd })).toStrictEqual(devHelperManifest)
   })
 
@@ -53,6 +54,7 @@ describe('vscode extension', () => {
     const cwd = createTemporaryDirectory()
 
     await writeExtensionManifest(devHelperManifest, { cwd })
+
     await expect(readExtensionManifest({ cwd })).resolves.toStrictEqual(
       devHelperManifest,
     )
@@ -62,6 +64,7 @@ describe('vscode extension', () => {
     const manifest = readExtensionManifestSync({
       cwd: FIXTURE_VSCODE_DEV_HELPER,
     })
+
     expect(validateExtensionManifest(manifest)).toBeTruthy()
   })
 })
@@ -83,6 +86,7 @@ describe('node package', () => {
     const manifest = readExtensionManifestSync({
       cwd: FIXTURE_VSCODE_EXTENSION_MANIFEST,
     })
+
     expect(validateExtensionManifest(manifest)).toBeFalsy()
   })
 })

@@ -13,6 +13,7 @@ describe(defineExtensionManifest, () => {
         vscode: '^1.96.0',
       },
     })
+
     expect(manifest).toMatchSnapshot()
   })
 })
